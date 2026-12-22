@@ -1,0 +1,721 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Dharshini V - CSE Student and Aspiring Software Developer">
+<title>Dharshini V | Developer Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #09090f;
+  --surface: #11111b;
+  --purple: #a78bfa;
+  --bright: #8b5cf6;
+  --text: #f4f1ff;
+  --muted: #a19bb4;
+  --border: rgba(167,139,250,0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: min(1100px, 88%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,9,15,.88);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.logo span {
+  color: var(--purple);
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--purple);
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  background: rgba(139,92,246,.13);
+  filter: blur(110px);
+  right: 0;
+  top: 15%;
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 15px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--purple);
+  font-size: 13px;
+  background: rgba(139,92,246,.08);
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(45px, 8vw, 78px);
+  line-height: 1.12;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: var(--purple);
+}
+
+.hero h2 {
+  font-size: clamp(19px, 3vw, 25px);
+  color: #c5b9e7;
+  font-weight: 500;
+  margin: 17px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 620px;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.btn {
+  padding: 12px 23px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid var(--purple);
+  transition: .3s;
+}
+
+.btn.primary {
+  background: var(--bright);
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(139,92,246,.2);
+}
+
+section {
+  padding: 85px 0;
+}
+
+.section-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.section-title span {
+  color: var(--purple);
+}
+
+.section-sub {
+  color: var(--muted);
+  margin-bottom: 35px;
+}
+
+.about-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.about-box p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.info {
+  padding: 15px;
+  background: rgba(167,139,250,.06);
+  border-radius: 9px;
+}
+
+.info strong {
+  display: block;
+  color: var(--purple);
+  font-size: 13px;
+}
+
+.info span {
+  font-size: 14px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 17px;
+}
+
+.skill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 23px;
+  transition: .3s;
+}
+
+.skill:hover, .project:hover {
+  transform: translateY(-5px);
+  border-color: var(--purple);
+}
+
+.skill .symbol {
+  font-size: 27px;
+  color: var(--purple);
+  margin-bottom: 8px;
+}
+
+.skill h3 {
+  font-size: 16px;
+}
+
+.skill p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 27px;
+  transition: .3s;
+}
+
+.project-icon {
+  font-size: 35px;
+  margin-bottom: 17px;
+}
+
+.project h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.tech span {
+  background: rgba(139,92,246,.12);
+  color: var(--purple);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.education-card, .achievement-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 17px;
+}
+
+.education-card h3, .achievement-card h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.education-card p, .achievement-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.education-card .year {
+  color: var(--purple);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.contact-box {
+  background: linear-gradient(135deg,#171125,#10101b);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+  padding: 45px 25px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 12px auto 25px;
+  max-width: 500px;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-links a {
+  border: 1px solid var(--border);
+  padding: 11px 17px;
+  border-radius: 8px;
+  color: var(--purple);
+  font-size: 13px;
+  transition: .3s;
+}
+
+.contact-links a:hover {
+  background: var(--bright);
+  color: white;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width:750px) {
+  .menu-btn { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: #11111b;
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active { display: flex; }
+
+  .skills-grid { grid-template-columns: repeat(2,1fr); }
+  .project-grid { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+
+  section { padding: 65px 0; }
+  .hero { min-height: 80vh; }
+}
+
+@media(max-width:420px) {
+  .skills-grid { grid-template-columns: 1fr; }
+  .hero h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a href="#home" class="logo">Dharshini<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#achievements">Achievements</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero container" id="home">
+  <div class="hero-content">
+    <div class="tag">✦ Welcome to my portfolio</div>
+
+    <h1>Hi, I'm <span>Dharshini V.</span></h1>
+
+    <h2>CSE Student | Aspiring Software Developer</h2>
+
+    <p>
+      Passionate about technology, programming and problem-solving.
+      I enjoy exploring new ideas, building projects and continuously
+      developing my technical skills.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore My Work ↗</a>
+      <a href="#contact" class="btn">Contact Me</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container reveal">
+    <h2 class="section-title">About <span>Me</span></h2>
+    <p class="section-sub">A little introduction about myself</p>
+
+    <div class="about-box">
+      <p>
+        Hello! I'm Dharshini, a first-year Computer Science and
+        Engineering student at KPR Institute of Engineering and
+        Technology, Coimbatore.
+      </p>
+
+      <p>
+        I'm an aspiring software developer with an interest in
+        programming, web development and emerging technologies.
+        I have experience exploring C programming, Python, SQL
+        and web development fundamentals.
+      </p>
+
+      <p>
+        Participating in hackathons has encouraged me to think
+        creatively, collaborate with others and explore practical
+        technology-based solutions. I'm always eager to learn,
+        experiment and grow as a developer.
+      </p>
+
+      <div class="info-grid">
+        <div class="info">
+          <strong>EDUCATION</strong>
+          <span>B.E. Computer Science and Engineering</span>
+        </div>
+        <div class="info">
+          <strong>COLLEGE</strong>
+          <span>KPR Institute of Engineering and Technology</span>
+        </div>
+        <div class="info">
+          <strong>CURRENT YEAR</strong>
+          <span>First Year</span>
+        </div>
+        <div class="info">
+          <strong>LOCATION</strong>
+          <span>Coimbatore, Tamil Nadu</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container reveal">
+    <h2 class="section-title">Technical <span>Skills</span></h2>
+    <p class="section-sub">Technologies I'm learning and working with</p>
+
+    <div class="skills-grid">
+      <div class="skill">
+        <div class="symbol">C</div>
+        <h3>C Programming</h3>
+        <p>Programming fundamentals</p>
+      </div>
+
+      <div class="skill">
+        <div class="symbol">Py</div>
+        <h3>Python</h3>
+        <p>Programming and problem-solving</p>
+      </div>
+
+      <div class="skill">
+        <div class="symbol">HTML</div>
+        <h3>HTML</h3>
+        <p>Web page structure</p>
+      </div>
+
+      <div class="skill">
+        <div class="symbol">CSS</div>
+        <h3>CSS</h3>
+        <p>Web styling and layouts</p>
+      </div>
+
+      <div class="skill">
+        <div class="symbol">SQL</div>
+        <h3>SQL</h3>
+        <p>Database fundamentals</p>
+      </div>
+
+      <div class="skill">
+        <div class="symbol">Git</div>
+        <h3>Git & GitHub</h3>
+        <p>Version control and repositories</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container reveal">
+    <h2 class="section-title">My <span>Projects</span></h2>
+    <p class="section-sub">Ideas, innovation and practical learning</p>
+
+    <div class="project-grid">
+
+      <div class="project">
+        <div class="project-icon">💧</div>
+
+        <h3>Smart Water Purification and Quality Monitoring System</h3>
+
+        <p>
+          A Smart India Hackathon 2026 project focused on
+          developing a smart water purification and quality
+          monitoring solution for rural and mining-affected areas.
+          The concept explores automated purification and water
+          quality monitoring to support safer water access.
+        </p>
+
+        <div class="tech">
+          <span>SIH 2026</span>
+          <span>Smart Automation</span>
+          <span>Water Monitoring</span>
+        </div>
+      </div>
+
+      <div class="project">
+        <div class="project-icon">📡</div>
+
+        <h3>ESP32-Based Smart Borewell Water Level Indicator</h3>
+
+        <p>
+          A hardware prototype concept designed to monitor
+          borewell water levels and provide useful level
+          information. The project explores an ESP32-based
+          approach to make water-level awareness easier.
+        </p>
+
+        <div class="tech">
+          <span>ESP32</span>
+          <span>IoT</span>
+          <span>Hardware</span>
+          <span>Water Monitoring</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container reveal">
+    <h2 class="section-title">My <span>Education</span></h2>
+    <p class="section-sub">My academic journey</p>
+
+    <div class="education-card">
+      <h3>Bachelor of Engineering – Computer Science and Engineering</h3>
+      <p>KPR Institute of Engineering and Technology</p>
+      <p>Coimbatore, Tamil Nadu</p>
+      <div class="year">Currently pursuing | First Year</div>
+    </div>
+  </div>
+</section>
+
+<section id="achievements">
+  <div class="container reveal">
+    <h2 class="section-title">Achievements & <span>Activities</span></h2>
+    <p class="section-sub">Learning beyond the classroom</p>
+
+    <div class="achievement-card">
+      <h3>🏆 Smart India Hackathon (SIH) 2026</h3>
+      <p>Participant – Worked as part of a team exploring
+      technology-based solutions to real-world challenges.</p>
+    </div>
+
+    <div class="achievement-card">
+      <h3>💡 Hardware Hackathon</h3>
+      <p>Participant – Explored hardware prototyping and
+      practical technology-based problem-solving.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container reveal">
+    <div class="contact-box">
+      <h2 class="section-title">Let's <span>Connect!</span></h2>
+
+      <p>
+        I'm always interested in learning, connecting with
+        fellow tech enthusiasts and exploring new opportunities.
+        Feel free to reach out!
+      </p>
+
+      <div class="contact-links">
+        <a href="mailto:dharshiniv295@gmail.com">✉ Email Me</a>
+
+        <a href="https://github.com/dharshiniv295"
+           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+        <a href="https://www.linkedin.com/in/dharshini-vijayan-a80858431/"
+           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>Designed & Built by Dharshini V</p>
+    <p>© <span id="year"></span> | All Rights Reserved</p>
+  </div>
+</footer>
+
+<script>
+  // Mobile navigation
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+
+  menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+    menuBtn.textContent =
+      navLinks.classList.contains("active") ? "✕" : "☰";
+  });
+
+  // Close menu after selecting a section
+  document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("active");
+      menuBtn.textContent = "☰";
+    });
+  });
+
+  // Reveal sections on scrolling
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+  });
+
+  // Current year in footer
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
